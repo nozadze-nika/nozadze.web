@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikoloz Nozadze | Portfolio</title>
+    <style>
+        /* 
+        ========================================
+        GLOBAL STYLES - DARK THEME (YOUR COLOR GUIDE)
+        ========================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #0d1b2a;       /* Background */
+            --card-bg: #1b263b;        /* Cards */
+            --accent-color: #415a77;   /* Accent */
+            --text-primary: #e0e1dd;   /* Primary Text */
+            --text-secondary: #778da9; /* Secondary Text */
+            --border-color: #374151;
+            
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.25rem;
+            --font-size-xl: 1.5rem;
+            --font-size-2xl: 2rem;
+            --font-size-3xl: 2.5rem;
+            --font-size-4xl: 3rem;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+            
+            --max-width: 1200px;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-primary);
+        }
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) var(--bg-color);
+        }
+
+        body {
+            font-family: var(--font-main);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            color: var(--text-secondary);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: var(--font-size-3xl);
+            position: relative;
+            display: inline-block;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        p {
+            margin-bottom: var(--spacing-md);
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-color);
+            color: var(--text-primary);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* 
+        ========================================
+        HEADER & NAVIGATION
+        ========================================
+        */
+        header {
+            padding: 1.25rem 0;
+            position: sticky;
+            top: 0;
+            background-color: rgba(13, 27, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+            background-color: rgba(65, 90, 119, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* 
+        ========================================
+        HAMBURGER MENU (MOBILE ONLY)
+        ========================================
+        */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile menu overlay */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(13, 27, 42, 0.97);
+            backdrop-filter: blur(8px);
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 6rem;
+            gap: 2rem;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu .nav-link {
+            font-size: 1.4rem;
+            padding: 0.75rem 1.5rem;
+            background-color: transparent;
+            width: 80%;
+            text-align: center;
+            border: 1px solid rgba(65, 90, 119, 0.3);
+        }
+
+        /* Rotate hamburger on open */
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding-top: 0;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .hero-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--accent-color);
+            margin-bottom: var(--spacing-md);
+            font-weight: 500;
+        }
+
+        .hero-text {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-lg);
+            color: var(--text-primary);
+        }
+
+        #about,
+        #skills,
+        #projects,
+        #contact {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            margin: 0 var(--spacing-sm) var(--spacing-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--box-shadow);
+        }
+
+        .about-content {
+            max-width: 700px;
+        }
+
+        .about-content p {
+            color: var(--text-primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .skill-item {
+            background-color: rgba(27, 38, 59, 0.7);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+        }
+
+        .project-card {
+            background-color: rgba(27, 38, 59, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            box-shadow: var(--box-shadow);
+        }
+
+        .project-title {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-top: var(--spacing-sm);
+        }
+
+        .tool-tag {
+            background-color: rgba(65, 90, 119, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--accent-color);
+            border: 1px solid rgba(65, 90, 119, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            max-width: 500px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(65, 90, 119, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-weight: bold;
+            border: 1px solid rgba(65, 90, 119, 0.3);
+            margin-top: -6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: var(--spacing-md) 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: var(--spacing-xl);
+        }
+
+        /* 
+        ========================================
+        RESPONSIVE DESIGN
+        ========================================
+        */
+        @media (max-width: 768px) {
+            /* Hide desktop nav */
+            .nav-menu {
+                display: none;
+            }
+
+            /* Show hamburger */
+            .hamburger {
+                display: flex;
+            }
+
+            :root {
+                --font-size-4xl: 2.25rem;
+                --font-size-3xl: 2rem;
+                --font-size-2xl: 1.75rem;
+                --font-size-xl: 1.25rem;
+                --font-size-lg: 1.125rem;
+                --spacing-xl: 3rem;
+                --spacing-lg: 2.5rem;
+            }
+            
+            .hero {
+                text-align: center;
+            }
+            
+            .hero-content {
+                margin: 0 auto;
+            }
+            
+            h2 {
+                text-align: center;
+            }
+            
+            h2:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #about,
+            #skills,
+            #projects,
+            #contact {
+                margin: 0 var(--spacing-xs) var(--spacing-xl);
+                padding: var(--spacing-lg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --font-size-4xl: 2rem;
+                --spacing-xl: 2.5rem;
+            }
+            
+            .btn {
+                display: block;
+                text-align: center;
+                margin: var(--spacing-md) auto;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Nikoloz Nozadze</div>
+                <!-- Desktop Navigation -->
+                <nav class="nav-menu">
+                    <a href="#about" class="nav-link">About Me</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                <!-- Hamburger Icon (Mobile Only) -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" class="nav-link">About Me</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Nikoloz Nozadze</h1>
+                <p class="hero-subtitle"> Intermediate Full-Stack Web Developer</p>
+                <p class="hero-text">I build clean and responsive websites using HTML, CSS, and JavaScript, focused on helping small businesses get online. </p>
+                <a href="#contact" class="btn">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Hi, I'm Nikoloz — a beginner web developer focused on front-end and full-stack development using HTML, CSS, and JavaScript.</p>
+                <p>I build simple, functional, and responsive websites while continuously improving my development skills through real projects and practice.</p>
+                <p>My goal is to help small businesses and individuals establish a clean, reliable online presence with websites that are easy to use, fast, and effective.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">HTML5</div>
+                <div class="skill-item">CSS3</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">Mobile Friendly Design</div>
+                <div class="skill-item">Responsive Web Design</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">Studevo</h3>
+                    <p>A clean, modern website for an online startup, featuring a multi-page layout and basic backend functionality. </p>
+                    <div class="project-tools">
+                        <span class="tool-tag">HTML</span>
+                        <span class="tool-tag">CSS</span>
+                        <span class="tool-tag">MongoDB</span>
+                        <span class="tool-tag">JavaScript</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3 class="project-title">Newspaper</h3>
+                    <p>A simple newspaper-style website for private schools, featuring both user and admin panels with a built-in database.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">HTML</span>
+                        <span class="tool-tag">CSS</span>
+                        <span class="tool-tag">JavaScript</span>
+                        <span class="tool-tag">MongoDB</span>
+                        <span class="tool-tag">Mobile-Friendly design</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">Personal Portfolio</h3>
+                    <p>A responsive portfolio website showcasing my design and development skills. Built with HTML and CSS.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">HTML</span>
+                        <span class="tool-tag">CSS</span>
+                        <span class="tool-tag">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">@</div>
+                    <div>
+                        <p>Email me at: <a href="mailto:Nozadze.web@gmail.com">Nozadze.web@gmail.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">F</div>
+                    <div>
+                        <p><a href="https://www.fiverr.com/gamerk1ng?public_mode=true" target="_blank" rel="noopener">Fiverr (Freelance Services)</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Nikoloz Nozadze. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Hamburger Toggle -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.mobile-menu .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Close if clicked outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target) && mobileMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
